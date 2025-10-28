@@ -13,6 +13,9 @@ class AuthCheck
         if (!$request->session()->has('user_id')) {
             // if session not set, redirect to login
             return redirect('/login')->with('error', 'Please login again.');
+            // if ($request->input('token') !== 'my-secret-token') {
+            // return redirect('/home');
+        // }
         }
 
         $response = $next($request);
